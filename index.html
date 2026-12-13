@@ -274,10 +274,12 @@ footer{border-top:1px solid var(--line);padding:27px 0 38px;color:var(--muted);f
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const supabaseClient = window.supabase.createClient(
-  "https://dqrbycvvqddzukoalqee.supabase.co",
-  "sb_publishable_nDOLZIrK_t4fBpOpj8f3ag_thHjjTFV"
-);
+const supabaseClient = window.supabase
+  ? window.supabase.createClient(
+      "https://dqrbycvvqddzukoalqee.supabase.co",
+      "sb_publishable_nDOLZIrK_t4fBpOpj8f3ag_thHjjTFV"
+    )
+  : null;
 let balance=0;const claimed=new Set();
 function claim(amount,name){if(claimed.has(name)){toast('Nhiệm vụ demo này đã được nhận trong phiên hiện tại.');return;}claimed.add(name);balance+=amount;document.getElementById('balance').textContent=balance.toLocaleString('vi-VN')+' Xu';toast('Đã cộng '+amount+' Xu demo.');}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
