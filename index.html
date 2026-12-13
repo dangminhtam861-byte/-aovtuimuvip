@@ -319,48 +319,55 @@ function switchAuth(){
 }
 
 async function demoLogin(){
-  const username = document.getElementById("demoName").value.trim();
-  const email = document.getElementById("demoEmail").value.trim();
-  const password = document.getElementById("demoPassword").value;
+  try {
+    const username = document.getElementById("demoName").value.trim();
+    const email = document.getElementById("demoEmail").value.trim();
+    const password = document.getElementById("demoPassword").value;
 
-  if (!email || !password) {
-    toast("Vui lòng nhập email và mật khẩu.");
-    return;
-  }
-
-  if (authMode === "register") {
-    if (!username) {
-      toast("Vui lòng nhập tên tài khoản.");
+    if (!email || !password) {
+      toast("Vui lòng nhập email và mật khẩu.");
       return;
     }
 
-    const { error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username }
+    if (!supabaseClient) {
+      toast("Không tải được Supabase. Hãy tải lại trang.");
+      return;
+    }
+
+    if (authMode === "register") {
+      if (!username) {
+        toast("Vui lòng nhập tên tài khoản.");
+        return;
       }
-    });
 
-    if (error) {
-      toast(error.message);
-      return;
+      const { error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { username } }
+      });
+
+      if (error) {
+        toast(error.message);
+        return;
+      }
+
+      toast("Đăng ký thành công! Hãy kiểm tra email.");
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        toast(error.message);
+        return;
+      }
+
+      closeModal();
+      toast("Đăng nhập thành công!");
     }
-
-    toast("Đăng ký thành công! Hãy kiểm tra email.");
-  } else {
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      toast(error.message);
-      return;
-    }
-
-    closeModal();
-    toast("Đăng nhập thành công!");
+  } catch (error) {
+    toast("Lỗi: " + error.message);
   }
 }
 </script>
