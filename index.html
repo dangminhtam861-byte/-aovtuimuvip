@@ -306,6 +306,7 @@ let balance=0;const claimed=new Set();
 function claim(amount,name){if(claimed.has(name)){toast('Nhiệm vụ demo này đã được nhận trong phiên hiện tại.');return;}claimed.add(name);balance+=amount;document.getElementById('balance').textContent=balance.toLocaleString('vi-VN')+' Xu';toast('Đã cộng '+amount+' Xu demo.');}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
 function openModal(){
+  alert("Nút đăng nhập đang hoạt động!");
   document.getElementById("modal").classList.add("show");
 }
 
